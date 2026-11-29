@@ -1,0 +1,41 @@
+name: Check Erdős 396 research
+
+on:
+  push:
+    branches: [research/erdos396-codex]
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    if: github.repository == 'Timochouk/open-math-agents'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/erdos396
+            reductions
+            data
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: .ci/formal-conjectures
+          persist-credentials: false
+      - name: Install Lean and restore Mathlib
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: .ci/formal-conjectures
+          auto-config: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+      - name: Check proofs and audit axioms
+        run: bash research/erdos396/check.sh .ci/formal-conjectures
