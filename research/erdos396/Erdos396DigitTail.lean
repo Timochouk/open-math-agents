@@ -7,6 +7,8 @@ import Mathlib.Data.Rat.Lemmas
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+/-! # Digit-tail and sampling bounds for Erdős 396 -/
+
 -- Independent checker derivation for the digit-tail estimate in desk note #360835.
 
 namespace Erdos396DigitTail

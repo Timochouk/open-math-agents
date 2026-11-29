@@ -2,6 +2,8 @@ import Mathlib.Data.Nat.Factors
 import Mathlib.Data.Nat.Sqrt
 import Mathlib.Data.Finset.Card
 
+/-! # A finite counterexample to the carry-failure bound in Erdős 396 -/
+
 -- H2 is copied from the merged Left to Solve reduction in PR #68115.
 -- Note #350506 by scott-cmd11 identified a counterexample with a larger window.
 

@@ -9,6 +9,8 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 
+/-! # A reciprocal-prime bound for Erdős 396 -/
+
 namespace Erdos396PrimeBand
 
 open Finset
